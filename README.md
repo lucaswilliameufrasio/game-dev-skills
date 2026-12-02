@@ -4,7 +4,13 @@
 
 ## Install and use
 
-The same skills work with Agent Skills hosts such as **Codex**, **Claude Code**, **OpenCode**, and **GitHub Copilot CLI**. GPT-6 Astra is an optional model in Codex. See the [installation guide](docs/installation.md) for each host’s folder and invocation.
+From your game project, install the full collection for `game-director`:
+
+```sh
+npx skills add lucaswilliameufrasio/game-dev-skills --skill '*'
+```
+
+Choose your agent when prompted. Add `--global` to install across projects. The same skills work with **Codex**, **Claude Code**, **OpenCode**, and **GitHub Copilot CLI**. GPT-6 Astra is an optional Codex model. See the [installation guide](docs/installation.md) for single-skill installs, host-specific invocation, and manual installation without Node.js.
 
 Open a game repository and invoke `game-director`, giving it an outcome such as:
 

@@ -2,6 +2,23 @@
 
 The collection uses the [Agent Skills standard](https://agentskills.io/specification). Use the same skill folders with any supported host. Discovery and invocation are host features; which model you select is independent.
 
+## Install with `npx skills` (recommended)
+
+The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) requires Node.js 22.20 or later. Run from your game project:
+
+```sh
+# Full collection, including the specialists used by game-director
+npx skills add lucaswilliameufrasio/game-dev-skills --skill '*'
+
+# Only the browser specialist
+npx skills add lucaswilliameufrasio/game-dev-skills --skill game-browser-development
+
+# List available skills without installing
+npx skills add lucaswilliameufrasio/game-dev-skills --list
+```
+
+The installer lets you choose the agents. Add `--global` for a personal install across projects or `--agent <name>` to target a [specific agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). The Node.js requirement applies to this installer only; your game does not need it to use the skills.
+
 ## Choose your host
 
 | Host | Project folder | Personal folder | Invoke in a session |
@@ -13,7 +30,7 @@ The collection uses the [Agent Skills standard](https://agentskills.io/specifica
 
 Use `.agents/skills/` for a shared Codex, OpenCode, and Copilot CLI install. Use `.claude/skills/` for Claude Code, OpenCode, and Copilot CLI. Use the client’s documented skill directory for any other Agent Skills host.
 
-## Copy the skills
+## Manual installation (without Node.js)
 
 Copy the contents of `game-dev-skills/skills/` into the chosen skill directory, one folder per skill; keep full folders including references and assets. To use the director, copy all folders for its full routing catalog. For browser advice alone, copy `game-browser-development/` and any domain specialists you intend to invoke. Inspect the destination first; move or reconcile any same-name install rather than merging versions. Codex also supports symlinked skill folders; use actual copies if portability across Windows setups matters.
 
@@ -45,4 +62,6 @@ To use Astra specifically, select it in your Codex interface or launch `codex --
 
 ## Update or uninstall
 
-To update, take a known revision and replace only collection-owned folders after checking local edits. To uninstall, remove only the folders you installed. MCP setup is separate and optional; discover operations before configuring anything.
+If you installed via `npx skills`, run `npx skills update --source lucaswilliameufrasio/game-dev-skills` to update this collection, or `npx skills remove lucaswilliameufrasio/game-dev-skills` to remove it. Add `--global` if you installed globally.
+
+For manual installs, replace or remove only the folders you installed, after checking for local edits. MCP setup is separate and optional; discover operations before configuring anything.
