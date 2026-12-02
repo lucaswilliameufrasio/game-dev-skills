@@ -4,7 +4,9 @@
 
 ## Install and use
 
-Follow [installation](docs/installation.md) for Codex with GPT-6 Astra and other Agent Skills hosts. Open a game repository and invoke `game-director`, giving it an outcome such as:
+The same skills work with Agent Skills hosts such as **Codex**, **Claude Code**, **OpenCode**, and **GitHub Copilot CLI**. GPT-6 Astra is an optional model in Codex. See the [installation guide](docs/installation.md) for each host’s folder and invocation.
+
+Open a game repository and invoke `game-director`, giving it an outcome such as:
 
 > Use game-director to make a playable two-client reconnect scenario. Keep our existing renderer and protocol, and verify the same scenario before and after.
 
