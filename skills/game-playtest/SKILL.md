@@ -1,0 +1,13 @@
+---
+name: game-playtest
+description: Play a real build, reproduce game issues and collect gameplay evidence and human feedback.
+license: MIT
+---
+
+# Play representative journeys
+
+Write each scenario with build, seed/start point, device, player goal, normal inputs, expected state changes and stop condition. Run first-entry, core loop, failure, retry and cleanup as relevant. Use gameplay APIs only to control setup; do not seed the result under test. Capture logs and screenshots/clip at named checkpoints.
+
+Record exact repro steps, frequency and severity for failures. Observe humans without coaching for subjective questions; distinguish discomfort, misunderstanding and preference. Bots help cover repeatability, not fun.
+
+Finish with reproducible scenarios, build-linked artifacts, and a scoped decision or remaining test gap.

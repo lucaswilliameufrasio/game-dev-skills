@@ -1,0 +1,17 @@
+{
+  "assets": [
+    {
+      "id": "example-item",
+      "original_url": "https://example.com/item-and-terms",
+      "author": "Replace with documented author",
+      "license": "Replace with verified item license",
+      "attribution": "Replace with exact notice, or state none required",
+      "commercial_use": false,
+      "modification_allowed": false,
+      "source_file": "source/item.blend",
+      "optimized_file": "assets/item.glb",
+      "modifications": [],
+      "notes": "Illustrative unpublished row; not a clearance record."
+    }
+  ]
+}

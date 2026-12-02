@@ -1,0 +1,3 @@
+# Godot 4
+
+Find `project.godot`, export presets, autoloads and the main scene. Resolve executable with `godot --version`; use the matching [Godot documentation](https://docs.godotengine.org/) and verify renderer/version in editor output. Check whether Mono/.NET is required. Prefer scene ownership and signals for presentation; keep authority and game rules clear across scenes. Use `_physics_process` for fixed simulation and validate processing mode through pause/reload. Verify export templates and C# platform support with the actual build; web exports vary by renderer and threading mode. Use local debugger/monitors and headless commands for rule tests; play in the editor or exported build to verify visuals.

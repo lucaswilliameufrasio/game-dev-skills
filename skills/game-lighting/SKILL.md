@@ -1,0 +1,13 @@
+---
+name: game-lighting
+description: Tune game lighting, shadows, exposure and atmosphere for play readability and platform budgets.
+license: MIT
+---
+
+# Light the gameplay
+
+Define the lighting hierarchy, exposure range and navigation cues in the target camera. Use baked lighting where content/static geometry makes it appropriate and dynamic lights where action changes need them. Compare a moving character crossing light zones and near/far shadow edges at the lowest quality setting.
+
+Avoid fixing illegible exposure with blanket bloom or extra lights. Check probe transitions, bake seams, temporal shadow instability and dark silhouettes. Record per-scene shadow/light budgets and profile worst overlap.
+
+Finish with matched live captures at each required tier and proof that important characters/objectives stay legible through exposure transitions.

@@ -1,0 +1,62 @@
+[
+  {
+    "case": "Godot desktop cooperative tower defense with optional web export",
+    "project": {"primary_platform": "desktop", "dimension": "3d", "engine": "godot", "genres": ["tower-defense", "cooperative-hero-defense"], "topics": ["art-direction", "levels", "multiplayer", "multiplayer-qa", "visual-qa"]},
+    "skills": ["game-art-direction", "game-level-design", "game-multiplayer", "game-multiplayer-qa", "game-visual-qa"],
+    "packs": ["references/engines/godot.md", "references/genres/tower-defense.md", "references/genres/cooperative-hero-defense.md"]
+  },
+  {
+    "case": "Three.js browser-first FPS with real match validation",
+    "project": {"primary_platform": "browser", "dimension": "3d", "engine": "threejs", "genres": ["fps"], "topics": ["input", "multiplayer", "multiplayer-qa", "visual-qa"]},
+    "skills": ["game-browser-development", "game-input", "game-multiplayer", "game-multiplayer-qa", "game-visual-qa"],
+    "packs": ["references/engines/threejs.md", "references/genres/fps.md"]
+  },
+  {
+    "case": "Isometric solo RPG",
+    "project": {"primary_platform": "desktop", "dimension": "3d", "engine": "unity", "genres": ["isometric-rpg"], "topics": ["levels", "input", "persistence", "visual-qa"]},
+    "skills": ["game-level-design", "game-input", "game-persistence", "game-visual-qa"],
+    "packs": ["references/engines/unity.md", "references/genres/isometric-rpg.md"]
+  },
+  {
+    "case": "Desktop arcade racer",
+    "project": {"primary_platform": "desktop", "dimension": "3d", "engine": "bevy", "genres": ["racing"], "topics": ["feel", "input", "balance", "playtest"]},
+    "skills": ["game-feel", "game-input", "game-balance", "game-playtest"],
+    "packs": ["references/engines/bevy.md", "references/genres/racing.md"]
+  },
+  {
+    "case": "Visual and frame pacing work on an existing desktop game",
+    "project": {"primary_platform": "desktop", "dimension": "3d", "engine": "unreal", "topics": ["polish", "visual-qa", "lighting", "performance"]},
+    "skills": ["game-visual-polish", "game-visual-qa", "game-lighting", "game-performance"],
+    "packs": ["references/engines/unreal.md"]
+  },
+  {
+    "case": "Explicit browser stack before project creation",
+    "project": {"requested_browser_stack": true, "topics": ["architecture"]},
+    "skills": ["game-browser-development", "game-architecture"],
+    "packs": []
+  },
+  {
+    "case": "Browser-first 3D with a non-Three engine",
+    "project": {"primary_platform": "browser", "dimension": "3d", "engine": "playcanvas", "topics": ["polish"]},
+    "skills": ["game-browser-development", "game-visual-polish"],
+    "packs": ["references/engines/playcanvas.md"]
+  },
+  {
+    "case": "Browser-first 2D Phaser with existing stack",
+    "project": {"primary_platform": "browser", "dimension": "2d", "engine": "phaser", "genres": ["platformer"], "topics": ["feel"]},
+    "skills": ["game-feel"],
+    "packs": ["references/engines/phaser.md", "references/genres/platformer.md"]
+  },
+  {
+    "case": "A companion website that happens to use Vite",
+    "project": {"topics": ["audit"]},
+    "skills": ["game-project-audit"],
+    "packs": []
+  },
+  {
+    "case": "Browser is known but game dimensions need auditing",
+    "project": {"primary_platform": "browser", "topics": ["audit"]},
+    "skills": ["game-project-audit"],
+    "packs": []
+  }
+]

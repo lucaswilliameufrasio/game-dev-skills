@@ -1,0 +1,25 @@
+{
+  "statuses": ["verified pass", "verified failure", "not applicable", "not tested", "blocked by missing capabilities"],
+  "rules": {
+    "thresholds": "Set project-, build- and target-specific expectations before recording results; make each gate required or optional for the milestone.",
+    "verified": "Record expectation, observed outcome, reproduction steps, build/device metadata and evidence pointers.",
+    "other": "Give a reason, remaining verification or missing capability. Do not count these states as passes.",
+    "release": "Every applicable required gate must have a verified pass for the target release candidate."
+  },
+  "gates": {
+    "functional": "Play the normal route from launch to objective completion and recovery; corroborate with regression results.",
+    "core-gameplay": "Repeat the loop through decision, consequence and re-entry; capture player observations for subjective decisions.",
+    "visual-consistency": "Inspect matched live captures against the art direction across representative scenes.",
+    "animation": "Review clips in motion including interrupt, transition and extreme locomotion states.",
+    "input": "Measure or observe action response, focus changes and remapping on each supported input tier.",
+    "balance": "Compare seeded scenarios and observed outcomes for declared player cohorts or strategies.",
+    "audio": "Listen for cue audibility and priority during maximal contention and after mute/resume.",
+    "ui": "Complete critical menus and HUD tasks at supported resolutions and text scales.",
+    "accessibility": "Exercise declared alternatives for color, sound, input and motion with settings retained.",
+    "performance": "Compare measured frame-time tails, memory and loading to target budgets in representative builds.",
+    "multiplayer": "Compare two real clients with authority under impairment, disconnect and recovery.",
+    "security": "Verify server ownership, input rejection, bounded work and production configuration with authorized local checks.",
+    "licensing": "Match all shipped asset derivatives to manifest, source terms and bundled attribution.",
+    "release": "Install or load the actual package, finish a loop, check realistic updates and verify distribution metadata."
+  }
+}
