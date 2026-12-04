@@ -6,8 +6,10 @@ license: MIT
 
 # Measure before optimizing
 
-Select a build and target tier, a fixed scene/seed/camera, warmed versus cold run, and sample duration. Collect stalls and tails as well as averages. Compare a reduced render resolution to isolate GPU scaling, then corroborate with a profiler. Examine busiest frames, GC, shader compilation and repeated load/unload before changing assets or loops.
+Set budgets per target tier and gameplay scenario. Pick a short repeatable route through representative play, including the busiest expected view and the first appearance of expensive assets or effects. Fix the seed, camera, input sequence, graphics settings and sample duration; record the build, device, backend, actual render resolution and refresh rate for each run.
 
-Change one bottleneck at a time; rerun the same scenario and verify visuals and controls. Avoid comparing editor/debug or software rendering with shipping GPU builds. Distinguish measured memory from estimated residency.
+Separate cold start through first control, steady play after warm-up, and a sustained run on thermally constrained targets. Record p95/p99 frame duration and visible stalls; mean FPS can hide both. Use physical target hardware for performance claims and keep emulation, editor and software-renderer results separate. For portable devices, compare runs at a similar starting temperature and power mode.
 
-Finish with before/after captures and trace artifacts, remaining budget misses, and a repeatable worst-case workload.
+Compare a reduced render resolution to probe GPU scaling, then corroborate with a profiler. Examine busy frames, GC, shader compilation and repeated load/unload. Track actual load stalls, transfer bytes and memory separately; label estimated GPU residency and unavailable counters explicitly.
+
+Change one bottleneck at a time. Repeat the same scenario on the same device tier and verify visuals and controls alongside the trace. Keep an optimization when it moves the targeted metric without breaking another budget or degrading the required experience. Finish with paired captures/traces, reproduction details, remaining budget misses and untested tiers.
