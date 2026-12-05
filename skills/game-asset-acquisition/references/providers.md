@@ -13,3 +13,4 @@ Open the original item page, confirm the exact author and download, retain the r
 | [OpenGameArt](https://opengameart.org/) | Select an explicitly offered compatible license per item, validate attribution/share-alike terms and inspect source history. |
 | [Freesound](https://freesound.org/) | Read the sound's specific license and provenance; reject noncommercial restrictions for commercial builds; record trims/remixes and attribution. |
 | [Mixamo](https://www.mixamo.com/) | Review current Adobe terms/FAQ and source character rights; distinguish embedding in a game from redistributing raw models/motions. Check retargeting and root motion. |
+| [Polyfork](https://polyfork.dev/) | Confirm the item, edition, artifact and chosen terms separately; start with a baked mesh and [qualify two variants](parametric-libraries.md). |
