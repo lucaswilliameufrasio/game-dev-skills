@@ -12,4 +12,6 @@ Use per-tier baselines and mask only known nondeterministic pixels. A missing or
 
 For interaction variants from `game-ui-ux`, capture before input, first visible change, first accepted input and return. Pair those frames with input and focus traces. For cutout impostors from `game-shaders`, replay view changes and LOD crossings in both directions and retain timecodes of pops, shimmer, clipping and shadow discontinuity.
 
+For a 2D lighting change, compare the final scene with a single named light or group on and off at the same camera and tick. Capture diagnostic lighting passes when available and inspect a moving pass for reflections that slide against their source or jump at a loop seam. Load `game-lighting` for its 2D lighting and loop checks, including verification of the exported loop.
+
 Finish with annotated artifact links, repro coordinates/timing, and explicit status for every requested view.
