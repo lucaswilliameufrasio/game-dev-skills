@@ -12,4 +12,6 @@ Keep editable sources separate from optimized exports. Round-trip one mesh throu
 
 When setting up or debugging Blender export, follow the [source-to-runtime pipeline](references/blender-pipeline.md).
 
+For a 2D game that uses 3D only during authoring, follow [orthographic sprite baking](references/orthographic-sprite-baking.md). For third-party procedural assets, use the parametric-library reference in `game-asset-acquisition` to qualify and bake variants.
+
 Finish with repeatable export settings, inventory entry, a runtime capture, and measured geometry/material/texture costs under budget or recorded exceptions.
