@@ -58,5 +58,23 @@
     "project": {"primary_platform": "browser", "topics": ["audit"]},
     "skills": ["game-project-audit"],
     "packs": []
+  },
+  {
+    "case": "Phaser pixel character with swappable outfits sharing walk and gesture",
+    "project": {"primary_platform": "browser", "dimension": "2d", "engine": "phaser", "topics": ["modular-pixel-art"]},
+    "skills": ["game-pixel-art-generation"],
+    "packs": ["references/engines/phaser.md"]
+  },
+  {
+    "case": "Godot 2D prop with fixed directional sprites baked from a 3D model",
+    "project": {"primary_platform": "desktop", "dimension": "2d", "engine": "godot", "topics": ["asset-production"]},
+    "skills": ["game-asset-production"],
+    "packs": ["references/engines/godot.md"]
+  },
+  {
+    "case": "Unity 3D character with equipment sockets and locomotion QA",
+    "project": {"primary_platform": "desktop", "dimension": "3d", "engine": "unity", "topics": ["characters", "animation"]},
+    "skills": ["game-character-design", "game-animation"],
+    "packs": ["references/engines/unity.md"]
   }
 ]
