@@ -12,4 +12,6 @@ Avoid fixing illegible exposure with blanket bloom or extra lights. Check probe 
 
 If hard dynamic shadows are important and conventional shadows miss the budget, compare shorter shadow range, fewer casters, and a baked/dynamic split first. Consider virtual shadow maps only if the renderer and required hardware support them and measurements justify the added cost. Compare moving-camera seams or popping, GPU time and memory, and check that the lower tier preserves contact and navigation cues.
 
+For layered 2D scenes with local lights, parallax, reflections or a repeating animation, use the [2D lighting and loop checks](references/2d-lighting-and-loops.md). Isolate the light that is meant to guide the eye and show which landmark or route becomes easier to read.
+
 Finish with matched live captures at each required tier and proof that important characters/objectives stay legible through exposure transitions.
