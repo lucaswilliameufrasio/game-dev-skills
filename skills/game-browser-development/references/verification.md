@@ -10,7 +10,7 @@ Probe operations and connected session first. Confirm what the tool actually ran
 
 For a QA pass, collect two kinds of evidence against the same code revision:
 
-- **Development runtime:** pair on the exact loopback origin, confirm the engine and advertised capabilities, and match a state or metric to a visible change during play. Capture canvas pixels after render. A successful handshake alone only proves connection.
+- **Development runtime:** when a bridge is available, pair on the exact loopback origin, confirm the engine and advertised capabilities, and match a state or metric to a visible change during play. Otherwise use the game's local diagnostics. Capture canvas pixels after render. A successful handshake alone only proves connection.
 - **Packaged player journey:** run the repository's existing browser test against the built entry using real keyboard, pointer or touch input. Capture the full page for HUD checks. Verify that pairing controls, runtime adapter code and dev-only telemetry are absent from the package. Keep this check even if the runtime can replay a scenario. For an FPS, verify pointer-lock entry, loss and recovery through the browser; semantic runtime inputs cannot establish those behaviors.
 
 Evaluate tool collections by a gap observed in those passes. For example, add an art tool only for a defined asset deliverable that the game can import and validate. Keep the current renderer and project-owned runner when they already cover the job.
