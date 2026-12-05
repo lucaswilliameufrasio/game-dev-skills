@@ -14,4 +14,8 @@ license: MIT
 6. Use [quality gates](references/quality-gates.json) and the [quality report template](assets/QUALITY_REPORT.md). Report evidence per gate, including failures and missing coverage. Compilation is prerequisite evidence only; screenshots must be inspected for visual claims. Human feedback is required before judging subjective qualities like fun or readability in motion.
 7. Update the project's existing docs for decisions, budgets, tests and outcomes. Use templates in `assets/` when equivalent project documents do not exist. Link artifacts and prioritized follow-ups. Never claim commercial readiness without evidence from the relevant gates and target platforms.
 
+### Asset topic matching
+
+Use `modular-pixel-art` for interchangeable 2D pixel-art parts with shared motion or a layer-composition/export pipeline. Use `asset-production` for directional sprites baked from a 3D model, even if the shipping game is 2D. Add `animation` when the task also needs motion authoring, rigging or transition QA. A fixed 2D sprite sheet or a 3D cosmetic swap does not by itself match `modular-pixel-art`.
+
 See [routing examples](references/workflows.md) for applied cases. Use the full skill bundle for orchestration; if a selected specialist isn't visible, use the host's supported lookup or report the missing capability and proceed with the applicable local workflow.

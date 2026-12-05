@@ -1,0 +1,175 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Modular sprite composition fixture</title>
+<style>
+  canvas { image-rendering: pixelated; border: 1px solid; }
+  #zoom { width: 192px; height: 192px; }
+</style>
+<h1>Modular sprite composition fixture</h1>
+<p>Native size and 6× preview. The translucent outline is the fixed game collider.</p>
+<canvas id="native" width="32" height="32" aria-label="Native sprite"></canvas>
+<canvas id="zoom" width="32" height="32" aria-label="Magnified sprite"></canvas>
+<p>
+  <button id="turn">Turn</button>
+  <button id="outfit">Swap outfit</button>
+  <button id="action">Change action</button>
+  <button id="step">Advance frame</button>
+  <button id="mode">Compare atlas or layers</button>
+</p>
+<p id="state" role="status"></p>
+<p id="verification"></p>
+<script>
+"use strict";
+
+const size = 32;
+const pivot = [16, 26];
+const directions = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"];
+const gripOffsets = [[5, 3], [2, 4], [-4, 3], [-6, 0], [-5, -2], [-1, -2], [4, 0], [7, 3]];
+const palette = {
+  skin: "#efb18b", hair: "#302739", sole: "#343e63",
+  teal: "#247d82", purple: "#7e4c86", badge: "#ffcc56", face: "#672e41"
+};
+const actions = {
+  walk: [{ stride: -2, lift: 0 }, { stride: 2, lift: 1, event: "footstep" }],
+  wave: [{ stride: 0, lift: 0 }, { stride: 0, lift: 5, event: "gesture" }]
+};
+const actionNames = Object.keys(actions);
+const looks = ["teal", "purple"];
+const collider = [12, 21, 8, 5];
+
+function context(width, height) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  return canvas.getContext("2d", { willReadFrequently: true });
+}
+
+function compose(ctx, dir, pose, look) {
+  ctx.clearRect(0, 0, size, size);
+  const [x, floor] = pivot;
+  const [gripX, depth] = gripOffsets[dir];
+  const top = floor - 20;
+  const paint = (color, bounds) => {
+    ctx.fillStyle = palette[color];
+    ctx.fillRect(...bounds);
+  };
+  const gear = () => paint("badge", [x + gripX - 1, top + 11 + depth - pose.lift, 3, 4]);
+  if (depth <= 0) {
+    gear();
+  }
+  paint("sole", [x - 4 + pose.stride, floor - 5, 3, 5]);
+  paint("sole", [x + 1 - pose.stride, floor - 5, 3, 5]);
+  paint(look, [x - 5, top + 8, 10, 8]);
+  paint("skin", [x - 4, top + 2, 8, 7]);
+  paint("hair", [x - 4, top, 8, dir >= 3 && dir <= 5 ? 8 : 3]);
+  if (dir < 3 || dir > 5) {
+    const nose = Math.sign(gripX) * 3;
+    paint("face", [x + nose, top + 5, 2, 1]);
+  }
+  if (depth > 0) {
+    gear();
+  }
+}
+
+const frameCanvas = context(size, size);
+const atlas = context(size * directions.length, size * actionNames.length * 2 * looks.length);
+const cell = (dir, action, frame, look) => [size * dir, size * (look * 4 + action * 2 + frame)];
+const pixelAt = (ctx, x, y) => [...ctx.getImageData(x, y, 1, 1).data].join(",");
+const pattern = /^#[0-9a-f]{6}$/i;
+const allowed = new Set(["0,0,0,0"]);
+for (const color of Object.values(palette)) {
+  if (!pattern.test(color)) {
+    throw new Error("Palette entry is not an opaque RGB hex value");
+  }
+  allowed.add([1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)).concat(255).join(","));
+}
+
+for (let look = 0; look < looks.length; look++) {
+  for (let action = 0; action < actionNames.length; action++) {
+    for (const [index, pose] of actions[actionNames[action]].entries()) {
+      for (let dir = 0; dir < directions.length; dir++) {
+        compose(frameCanvas, dir, pose, looks[look]);
+        atlas.drawImage(frameCanvas.canvas, ...cell(dir, action, index, look));
+      }
+    }
+  }
+}
+
+let checked = 0;
+for (let look = 0; look < looks.length; look++) {
+  for (let action = 0; action < actionNames.length; action++) {
+    for (const [index, pose] of actions[actionNames[action]].entries()) {
+      for (let dir = 0; dir < directions.length; dir++) {
+        compose(frameCanvas, dir, pose, looks[look]);
+        const actual = frameCanvas.getImageData(0, 0, size, size).data;
+        const baked = atlas.getImageData(...cell(dir, action, index, look), size, size).data;
+        if (!actual.every((value, i) => value === baked[i])) {
+          throw new Error("Layer and atlas pixels differ");
+        }
+        for (let i = 0; i < actual.length; i += 4) {
+          if (!allowed.has(actual.slice(i, i + 4).join(","))) {
+            throw new Error("Off-palette pixel");
+          }
+        }
+        const [dx, depth] = gripOffsets[dir];
+        const gripPixel = pixelAt(frameCanvas, pivot[0] + dx, pivot[1] - 9 + depth - pose.lift);
+        const expectedOccluded = dir === 5 || (pose.lift < 5 && [4, 6].includes(dir));
+        if ((gripPixel === "255,204,86,255") === expectedOccluded) {
+          throw new Error("Unexpected grip position or occlusion");
+        }
+        if (pixelAt(frameCanvas, pivot[0] - 3 + pose.stride, pivot[1] - 1) !== "52,62,99,255") {
+          throw new Error("Missing foot above the fixed floor");
+        }
+        checked++;
+      }
+    }
+  }
+}
+
+const element = id => document.getElementById(id);
+const native = element("native").getContext("2d");
+const zoom = element("zoom").getContext("2d");
+let dir = 0;
+let outfit = 0;
+let action = 0;
+let frame = 0;
+let bakedMode = false;
+const events = [];
+
+function draw() {
+  const actionName = actionNames[action];
+  if (bakedMode) {
+    const [x, y] = cell(dir, action, frame, outfit);
+    frameCanvas.clearRect(0, 0, size, size);
+    frameCanvas.drawImage(atlas.canvas, x, y, size, size, 0, 0, size, size);
+  } else {
+    compose(frameCanvas, dir, actions[actionName][frame], looks[outfit]);
+  }
+  native.clearRect(0, 0, size, size);
+  native.drawImage(frameCanvas.canvas, 0, 0);
+  zoom.clearRect(0, 0, size, size);
+  zoom.drawImage(native.canvas, 0, 0);
+  zoom.strokeStyle = "rgba(38, 106, 48, 0.65)";
+  zoom.strokeRect(...collider);
+  element("state").textContent = `${directions[dir]} · ${looks[outfit]} · ${actionName} ${frame} · ${
+    bakedMode ? "atlas" : "layers"
+  } · events (${events.length}): ${events.slice(-4).join(", ") || "none"} · collider ${collider.join(",")}`;
+}
+
+element("turn").onclick = () => { dir = (dir + 1) % directions.length; draw(); };
+element("outfit").onclick = () => { outfit = (outfit + 1) % looks.length; draw(); };
+element("action").onclick = () => { action = (action + 1) % actionNames.length; frame = 0; draw(); };
+element("mode").onclick = () => { bakedMode = !bakedMode; draw(); };
+element("step").onclick = () => {
+  const poses = actions[actionNames[action]];
+  frame = (frame + 1) % poses.length;
+  if (poses[frame].event) {
+    events.push(poses[frame].event);
+  }
+  draw();
+};
+element("verification").textContent = `${checked} cells matched (layers vs atlas); palette, grip and floor checked. ${
+  atlas.canvas.width
+}×${atlas.canvas.height} atlas = ${atlas.canvas.width * atlas.canvas.height * 4} RGBA8 bytes before packing or compression.`;
+draw();
+</script>

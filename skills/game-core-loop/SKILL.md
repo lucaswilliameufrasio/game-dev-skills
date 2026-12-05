@@ -10,4 +10,6 @@ Map goal → action → choice → consequence → feedback → next opportunity
 
 If rewards mask a weak decision, remove the reward temporarily and ask players to explain their choice. If the loop only works when the designer narrates it, fix feedback or onboarding before adding content.
 
+Use [First value and voluntary return](references/first-value-and-return.md) to turn two different cycles into a playtest with an unpressured exit and a reward-off comparison.
+
 Finish with an executable repeatable loop, scenario checkpoints for both outcomes, and observed player behavior and feedback that support or reject the design hypothesis.

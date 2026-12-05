@@ -10,4 +10,6 @@ Choose gameplay-driven motion or root-motion ownership per action and define int
 
 Check start/stop, slope traversal, repeated interruption, networking corrections and low FPS. Look for doubled displacement from controller and root motion, foot sliding and events fired twice on blends.
 
+Use [locomotion contact QA](references/locomotion-qa.md) to quantify penetration and foot drift before final skinning and after reimport.
+
 Finish with recorded transitions and contact cases in motion and verified gameplay event timing.

@@ -1,6 +1,6 @@
 # Game Development Skills
 
-40 reusable [Agent Skills](https://agentskills.io/specification) for planning, building, playing, profiling and shipping games across independent repositories. `game-director` routes to specialists, seven engine packs and thirteen composable genre packs. `game-browser-development` adds browser-first 3D or explicitly requested browser-stack guidance. Engine and stack decisions stay with the game.
+41 reusable [Agent Skills](https://agentskills.io/specification) for planning, building, playing, profiling and shipping games across independent repositories. `game-director` routes to specialists, seven engine packs and thirteen composable genre packs. `game-browser-development` adds browser-first 3D or explicitly requested browser-stack guidance. Engine and stack decisions stay with the game.
 
 ## Install and use
 
