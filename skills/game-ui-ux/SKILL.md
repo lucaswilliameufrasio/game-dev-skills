@@ -10,4 +10,6 @@ Map what the player must learn, decide and inspect under actual time pressure. P
 
 Try the busiest HUD at lowest supported resolution and largest supported text; verify UI remains readable against the brightest and darkest scenes. Check controller focus return, prompts matching bindings, and overlays not consuming intended gameplay input.
 
+For uncertain menu or transition designs, use [Compare live interaction variants](references/interaction-variants.md). Measure first visible acknowledgement separately from first usable input and authoritative completion.
+
 Finish with evidence for each critical path and HUD state, including keyboard/controller or touch alternatives as supported.
