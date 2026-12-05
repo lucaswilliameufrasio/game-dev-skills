@@ -1,0 +1,10 @@
+# Stage 3D character production around gameplay evidence
+
+| Stage | Save and compare | Exit check |
+|---|---|---|
+| Brief | Authorized source and measured ratios (e.g. head/body height, shoulder/hip width, hand-to-ground reach), target units, body collider, sockets, view distances and import budgets. Mark measured, inferred and deliberately stylized dimensions; foreshortened pixels do not establish depth. | Align ground and landmarks in equivalent orthographic views, then inspect at the real camera and display size. |
+| Blockout | Editable volumes and silhouette captures from front, side, rear and gameplay views; use the same ground line, camera, pose and scale for every variant. | Role and reach read at gameplay size. Large attachments can move through required poses without unacceptable overlap. |
+| Early motion | Minimal rig with a short walk and idle transitions at intended controller speed. Save support, passing, swing and seam frames plus continuous playback. | Check world-space contact and loop closure using the locomotion QA reference in `game-animation` before detailing. |
+| Refine and reimport | Editable source, weighted mesh, test clips, export preset and the same captures after import. Recheck skin weights in extreme bends, equipment occlusion, root ownership, interruptions and event timing. | Runtime reach, collider, readability, triangles, skinned vertices, materials and textures fit the actual game budget. |
+
+When comparing the current and staged workflow, keep the brief, time cap, runtime camera, required clips and acceptance checks identical. Track rework time by stage and count repeated import fixes; compare named failures and visual differences instead of prompt size. If an independent reviewer is available, present shuffled variants without authoring-method labels and ask them to identify readable silhouettes, reach errors and motion defects. Log observations and fix the highest-impact issues first. A synthetic proxy can validate measurements and the round trip, but cannot establish that the workflow saves time on representative characters.

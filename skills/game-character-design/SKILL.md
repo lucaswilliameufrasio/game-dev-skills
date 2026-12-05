@@ -10,4 +10,6 @@ Assign each role a distinct mass distribution and movement cue. Test silhouettes
 
 Check straight-on, side and three-quarter views during overlap. Align camera-facing readability with collision dimensions while allowing stylization outside collision-critical surfaces. Test extreme poses and variant attachments for clipping.
 
+Use the [staged 3D character workflow](references/staged-character-production.md) when moving from a reference brief to a rigged, imported character.
+
 Finish with approved silhouette comparisons, a representative moving character, and documented rig/attachment constraints and asset costs.

@@ -19,6 +19,7 @@
     "art-direction": ["game-art-direction"],
     "external-assets": ["game-asset-acquisition"],
     "asset-production": ["game-asset-production"],
+    "modular-pixel-art": ["game-pixel-art-generation"],
     "characters": ["game-character-design"],
     "animation": ["game-animation"],
     "environment": ["game-environment-art"],
