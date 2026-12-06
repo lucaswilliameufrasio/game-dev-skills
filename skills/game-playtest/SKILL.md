@@ -10,4 +10,6 @@ Write each scenario with build, seed/start point, device, player goal, normal in
 
 Record exact repro steps, frequency and severity for failures. Observe humans without coaching for subjective questions; distinguish discomfort, misunderstanding and preference. Bots help cover repeatability, not fun.
 
+For repeatable end-to-end simulation, use [deterministic playtest bots](references/deterministic-bots.md).
+
 Finish with reproducible scenarios, build-linked artifacts, and a scoped decision or remaining test gap.

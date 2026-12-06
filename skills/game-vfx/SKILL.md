@@ -10,4 +10,6 @@ Give each effect a gameplay purpose, readable anticipation/action/sustain, spati
 
 Test several overlapping effects at typical and worst camera distances. Avoid trails that cover targets, unreadable particles on bright backgrounds, and excessive transparent overdraw. Verify pools cap emissions and expire resources after a repeat burst.
 
+For code-driven 2D effects, use the [procedural impact recipe](references/procedural-2d-impacts.md).
+
 Finish with a live sequence showing timing/readability and measured worst-case effect cost, including comfort mode.

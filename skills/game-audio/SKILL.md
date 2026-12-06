@@ -10,4 +10,6 @@ Assign sounds to priority groups and buses, separate critical cues from ambience
 
 Verify spatial cues across camera/listener motion, pause/resume, device changes, mute, and repeated scene transitions. Add caption/visual equivalents where a cue is critical. Avoid making every repeated action equally loud.
 
+For background scores, use the [in-game music loop recipe](references/music-loops.md).
+
 Finish with a representative recorded mix, retained independent volume settings, and verified audibility/access alternatives for key events.
