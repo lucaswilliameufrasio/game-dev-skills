@@ -43,8 +43,10 @@ pequenas, ainda sem reprodução neste projeto.
 ## Evidência do controle local
 
 - Um jogo 2D com sprites em atlas e renderizador Canvas, em um checkout
-  isolado. Foram usados quadros CC BY-SA 3.0 já atribuídos no jogo, convertidos
-  para a mesma grade e a paleta do sprite-base antes de formar os clipes. A corrida (8
+  isolado. Foram usados quadros CC BY-SA 3.0 adaptados de Flare
+  (`antlion_small`, de Clint Bellanger), com atribuição mantida no jogo,
+  convertidos para a mesma grade e a paleta do sprite-base antes de formar os
+  clipes. A corrida (8
   quadros) e o golpe (4) substituíram a caminhada e o ataque porque já passam
   pelo renderizador e pela simulação do jogo. Foram testadas duas codificações
   de cada clipe em uma direção; a ordem dos quadros era conhecida.
