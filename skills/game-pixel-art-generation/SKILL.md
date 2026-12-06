@@ -1,6 +1,6 @@
 ---
 name: game-pixel-art-generation
-description: Generate modular 2D pixel-art characters and sprite atlases with swappable body, hair, clothing or equipment layers, directional anchors and shared animation data. Use for deterministic 2D sprite composition, outfit variants and layer-order QA.
+description: Compose modular 2D pixel-art characters deterministically from swappable layers with shared anchors and animation data. Use for sprite atlases, outfit or equipment variants and layer-order QA.
 license: MIT
 ---
 
