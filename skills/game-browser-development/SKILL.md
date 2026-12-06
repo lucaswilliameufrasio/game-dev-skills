@@ -1,6 +1,6 @@
 ---
 name: game-browser-development
-description: Build, test, and ship browser-first 3D games, or games explicitly targeting the Three.js, TypeScript, Vite, and Rust multiplayer stack. Covers browser lifecycle, rendering fallback, delivery, and runtime evidence.
+description: Build, test and ship browser-first 3D games. Use for browser lifecycle, rendering fallback and delivery, or when asked for the Three.js, TypeScript, Vite and Rust multiplayer stack.
 license: MIT
 ---
 
