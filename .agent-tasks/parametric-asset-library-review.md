@@ -1,6 +1,6 @@
 # Fila — avaliar biblioteca paramétrica de assets 3D
 
-- **Status:** bake e importação verificados em protótipo e no Floraviva Web; comparação de autoria e orçamento em aparelho-alvo pendentes.
+- **Status:** bake e importação verificados em protótipo e em um app real; comparação de autoria e orçamento em aparelho-alvo pendentes.
 - **Candidata à avaliação:** Polyfork.
 - **Pergunta:** a biblioteca melhora a aquisição de assets e a produção de
   variantes em jogos a ponto de complementar as skills existentes?
@@ -32,14 +32,14 @@ propor uma skill própria se houver um fluxo novo que as existentes não acomode
 - Também renderizei as três variantes no Chromium, Three.js r187 e RTX 3070 Ti. Nenhuma requisição saiu do loopback; as capturas mostram a base, a tampa e a neve, com 5 draws para a cena inteira em cada pose de teste. O número não isola o custo da caixa nem representa o jogo-alvo. Evidências em `chromium-native-import.json` e `chromium-crate-*.png` no scratch `~/.local/state/game-dev-skills/backlog-60786b6/`.
 - Colisão, tempo de autoria comparativo e orçamento no jogo-alvo continuam sem verificação.
 
-## Piloto no Floraviva Web — 2026-12-06
+## Piloto em um app real — 2026-12-06
 
 - Em um checkout isolado de `7b747fd`, os GLBs base, tampa e neve
-  substituíram visualmente o lote de jardins do `DecorBatch`, preservando
+  substituíram visualmente o lote de decoração do app, preservando
   as posições e IDs da fazenda de teste. Usaram o material compartilhado do
   jogo com cores por vértice. Os três apoiaram no piso e couberam na célula de
   2,05 unidades. Um clique no caixote com tampa abriu o inspetor real; a ação
-  de guardar moveu o ID correspondente para `storedDecor` na API local.
+  de guardar moveu o ID correspondente para o campo de itens guardados da API local.
 - Chromium 159, Three.js r187 e RTX 3070 Ti (ANGLE/Vulkan): as variantes
   enviaram 308/380/488 triângulos por instância, contra 536 dos jardins
   usados como controle. As draw calls da cena se mantiveram constantes por
