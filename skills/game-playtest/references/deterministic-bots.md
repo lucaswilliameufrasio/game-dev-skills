@@ -6,4 +6,6 @@
 4. Run again with identical commands and compare gameplay outputs. If the game supports rendering independently, compare with rendering enabled and disabled. Give cosmetic randomness its own stream so screenshots, particles, and camera shake cannot alter loot or AI.
 5. Verify one representative journey through the packaged player's normal controls as a separate check. The bot demonstrates rules and repeatability; the browser or platform build demonstrates input and presentation. Only observation of players can answer readability, control feel and enjoyment questions.
 
+For a pacing comparison, cross the same seeds with each strategy and collect interval-level evidence: choices offered and used, nearby threats, resources, and stop reason. Sample the run from first control to actual outcome. Keep losses and late phases with no choices visible; report them alongside wins and state whether the clock excludes menus or pauses. Put subjective player observations beside the automated results rather than folding both into an engagement score.
+
 For example, a forging roguelite bot can navigate menus, time the forge prompts, fight a boss and retry after defeat. Compare the resulting inventory, route and outcome between runs. Run the packaged browser separately to check the same controls and cues.
