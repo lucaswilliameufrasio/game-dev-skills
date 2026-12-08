@@ -50,8 +50,9 @@ ou serviço específico.
   ações e 8 direções, no maior quadro observado (70×53), seria de **81,5 MB em
   RGBA8** — cerca de 4× os pixels decodificados atuais, antes de compressão.
 - A troca de aparência não cria imagens por combinação: uma nova cor de manto
-  exige só a camada correspondente. Isso mantém o custo de autoria da segunda
-  variante restrito à peça, não ao personagem inteiro.
+  exige apenas as camadas de túnica (uma por tipo de corpo), não novas imagens
+  por arma, escudo ou direção. O custo de autoria da segunda variante fica
+  restrito à peça, não ao personagem inteiro.
 - Limitações: a troca de equipamento durante a caminhada/ação pela interface
   real não foi exercitada nesta rodada; eventos e collider continuam na
   simulação, e o caminho de desenho só lê o equipamento. O tempo de autoria
