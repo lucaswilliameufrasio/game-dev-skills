@@ -1,6 +1,6 @@
 # Fila — LOD de cenário com impostores recortados
 
-- **Status:** procedimento entregue e hipótese medida em GPU local; validação de jogo e tiers pendente.
+- **Status:** procedimento entregue, hipótese medida em GPU local e testada no quadro de um jogo 3D; outros tiers pendentes.
 - **Hipótese:** quando a GPU gasta muito trabalho processando pixels
   transparentes ao redor da silhueta, um impostor de recorte justo pode custar
   menos que o quad tradicional, mesmo com mais vértices próximos.
@@ -53,3 +53,28 @@ O tempo medido é de passe GPU. Faltam p95 de frame de um jogo,
 outras classes de hardware, sombras/AA finais, normal/depth e
 fallback por malha fora do envelope de câmera. O bake local usa
 formas procedurais projetadas e não substitui validar assets reais.
+
+## Teste no quadro de um jogo 3D (08/12/2026)
+
+- Jogo em Three.js, 1280×720, dpr 1, GPU de mesa (RTX 3070 Ti via Vulkan no
+  Chromium). Cena com **119 draws e 138.506 triângulos**; o cenário estático já
+  sai em **53 lotes instanciados**.
+- A vegetação de recorte é **um único lote instanciado**: 465 instâncias de 2
+  triângulos com `alphaTest` 0,43. Não há redução de draw a ganhar; o único
+  vetor seria trabalho de fragmento na área vazia do quad.
+- O quadro do jogo ficou em **p95 de 16,8 ms em todas as seis condições** —
+  base, recorte escondido, cenário estático todo escondido, metade da resolução
+  e as repetições. O jogo está preso ao vsync de 60 Hz, com folga visível: não
+  existe orçamento de quadro para a técnica recuperar.
+- Medida de render em rajada (20 desenhos por amostra, `gl.finish`, mediana de
+  5 rodadas): **0,60 e 0,50 ms** na base, **0,28 ms** com todo o cenário
+  estático escondido e **0,65 ms** em metade da resolução. Os dois valores de
+  base e os 0,55/0,52 ms sem o recorte ficam dentro do ruído da medida.
+- Metade da resolução não ficou mais rápida que a base, então a rajada **não
+  está limitada por fragmento** e não serve para decidir a hipótese do
+  impostor. A evidência de GPU que sustenta a técnica continua sendo o
+  protótipo pareado, em que ela estava fragmento-limitada.
+- Limitações: o teste cobre um jogo, uma GPU de mesa e uma resolução; tiers de
+  hardware fraco, mobile e a passagem de LOD em movimento não foram medidos.
+  O resultado diz que a técnica é **desnecessária neste jogo**, não que ela
+  falhe.
