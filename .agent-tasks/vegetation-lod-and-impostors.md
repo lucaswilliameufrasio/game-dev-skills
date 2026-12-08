@@ -71,10 +71,11 @@ formas procedurais projetadas e não substitui validar assets reais.
   5 rodadas): **0,60 e 0,50 ms** na base, **0,28 ms** com todo o cenário
   estático escondido e **0,65 ms** em metade da resolução. Os dois valores de
   base e os 0,55/0,52 ms sem o recorte ficam dentro do ruído da medida.
-- Metade da resolução não ficou mais rápida que a base, então a rajada **não
-  está limitada por fragmento** e não serve para decidir a hipótese do
-  impostor. A evidência de GPU que sustenta a técnica continua sendo o
-  protótipo pareado, em que ela estava fragmento-limitada.
+- Reduzir a resolução à metade **não produziu ganho mensurável** na rajada, o
+  que não exclui limitação por fragmento encoberta pelo ruído; o que se pode
+  afirmar é que essa rajada não responde à resolução e, por isso, não decide a
+  hipótese do impostor. A evidência de GPU que sustenta a técnica continua
+  sendo o protótipo pareado, em que ela estava fragmento-limitada.
 - Limitações: o teste cobre uma cena, uma resolução e uma GPU de mesa; tiers de
   hardware fraco, mobile e a passagem de LOD em movimento não foram medidos. O
   resultado é que **não houve ganho mensurável na cena, resolução e GPU
