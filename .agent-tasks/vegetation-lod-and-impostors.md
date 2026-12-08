@@ -1,6 +1,6 @@
 # Fila — LOD de cenário com impostores recortados
 
-- **Status:** procedimento entregue e hipótese medida em GPU local; validação de jogo e tiers pendente.
+- **Status:** procedimento entregue, hipótese medida em GPU local e testada no quadro de um jogo 3D; outros tiers pendentes.
 - **Hipótese:** quando a GPU gasta muito trabalho processando pixels
   transparentes ao redor da silhueta, um impostor de recorte justo pode custar
   menos que o quad tradicional, mesmo com mais vértices próximos.
@@ -53,3 +53,30 @@ O tempo medido é de passe GPU. Faltam p95 de frame de um jogo,
 outras classes de hardware, sombras/AA finais, normal/depth e
 fallback por malha fora do envelope de câmera. O bake local usa
 formas procedurais projetadas e não substitui validar assets reais.
+
+## Teste no quadro de um jogo 3D (08/12/2026)
+
+- Jogo em Three.js, 1280×720, dpr 1, GPU de mesa (RTX 3070 Ti via Vulkan no
+  Chromium). Cena com **119 draws e 138.506 triângulos**; o cenário estático já
+  sai em **53 lotes instanciados**.
+- A vegetação de recorte é **um único lote instanciado**: 465 instâncias de 2
+  triângulos com `alphaTest` 0,43. Não há redução de draw a ganhar; o único
+  vetor seria trabalho de fragmento na área vazia do quad.
+- O quadro do jogo ficou em **p95 de 16,7 a 16,8 ms nas seis condições** —
+  base, recorte escondido, cenário estático todo escondido, metade da resolução
+  e as repetições. A cadência é compatível com o vsync de 60 Hz: esconder o
+  cenário não acelerou a apresentação. Isso **não mede a folga de trabalho por
+  quadro**, então não prova que não há orçamento recuperável.
+- Medida de render em rajada (20 desenhos por amostra, `gl.finish`, mediana de
+  5 rodadas): **0,60 e 0,50 ms** na base, **0,28 ms** com todo o cenário
+  estático escondido e **0,65 ms** em metade da resolução. Os dois valores de
+  base e os 0,55/0,52 ms sem o recorte ficam dentro do ruído da medida.
+- Reduzir a resolução à metade **não produziu ganho mensurável** na rajada, o
+  que não exclui limitação por fragmento encoberta pelo ruído; o que se pode
+  afirmar é que essa rajada não responde à resolução e, por isso, não decide a
+  hipótese do impostor. A evidência de GPU que sustenta a técnica continua
+  sendo o protótipo pareado, em que ela estava fragmento-limitada.
+- Limitações: o teste cobre uma cena, uma resolução e uma GPU de mesa; tiers de
+  hardware fraco, mobile e a passagem de LOD em movimento não foram medidos. O
+  resultado é que **não houve ganho mensurável na cena, resolução e GPU
+  testadas**; ele não cobre o jogo inteiro e não mostra que a técnica falhe.
