@@ -39,14 +39,13 @@ de produção de personagem; propor outra skill só se houver uma lacuna clara.
 - O mesmo GLB renderizou no Chromium com Three.js r187 e RTX 3070 Ti. Acionei o avanço de pose e confirmei as mesmas medidas de apoio. Renders, fonte, GLB e `chromium-native-import.json` estão em `~/.local/state/game-dev-skills/backlog-60786b6/`.
 - Transições e IK no controlador do jogo-alvo, perdas de qualidade após detalhamento e economia de retrabalho contra o fluxo atual continuam sem verificação.
 
-
 ## Evidência no controlador do jogo (08/12/2026)
 
 - Personagem GLB de um jogo 3D: 4.152 triângulos, 1 skin, 14 ossos e 6 clipes
   (`guarda`, `andar`, `ataque`, `impacto`, `invocar`, `conjurar`); 8 imagens e
   ~381 KB. O esqueleto tem `shinL/R` e `legL/R`, **sem ossos de pé**.
 - Reproduzi a transição exata do controlador: `andar` em reprodução,
-  `crossFadeTo(ataque, 0,12)`, ação de ataque pausada e `mixer.update(0)` a cada
+  `crossFadeTo(ataque, 0.12)`, ação de ataque pausada e `mixer.update(0)` a cada
   quadro. Depois de 30 quadros, os pesos ficaram **andar = 1 e ataque = 0**; a
   pose ficou a 0 da caminhada e a 0,2796 do ataque (soma das distâncias dos
   ossos). O ataque nunca aparece.
