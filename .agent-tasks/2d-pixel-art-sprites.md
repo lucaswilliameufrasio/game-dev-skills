@@ -39,11 +39,11 @@ caminho com ferramentas locais; geração de malha por IA é opcional.
 - Levei o atlas assado de oito direções (32×32 por célula, pivô `[16,24]`) para
   o Canvas de um RPG 2D isométrico, desenhado a 1:1 sobre um marcador de chão.
 - Girei a câmera pelos oito passos: o jogo escolheu **8 índices distintos**
-  (`0 → 7 → 0`), sem repetir vista adjacente. O pivô permaneceu no marcador
-  durante a volta; frente e verso mostram detalhes diferentes (marca frontal e
-  peça deslocada).
+  (`0 → 7 → 0`), sem repetir vista adjacente. Na inspeção visual, o pivô
+  aparentou permanecer no marcador durante a volta; o desvio não foi medido.
+  Frente e verso mostram detalhes diferentes (marca frontal e peça deslocada).
 - Custo: **1 `drawImage` por objeto por quadro**. O atlas ocupa 647 bytes em PNG
-  e 32 KB em RGBA8 decodificado — desprezível diante dos atlas do cenário.
+  e 32 KB em RGBA8 decodificado.
 - Limitações: a injeção foi de teste, não um objeto de produção; o desenho a
   1:1 deixa o prop menor que os objetos do mundo (escala inteira 2× seria a
   escolha de jogo). Continua faltando o comparativo de tempo e leitura contra
