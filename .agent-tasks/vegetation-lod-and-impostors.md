@@ -62,10 +62,11 @@ formas procedurais projetadas e não substitui validar assets reais.
 - A vegetação de recorte é **um único lote instanciado**: 465 instâncias de 2
   triângulos com `alphaTest` 0,43. Não há redução de draw a ganhar; o único
   vetor seria trabalho de fragmento na área vazia do quad.
-- O quadro do jogo ficou em **p95 de 16,8 ms em todas as seis condições** —
+- O quadro do jogo ficou em **p95 de 16,7 a 16,8 ms nas seis condições** —
   base, recorte escondido, cenário estático todo escondido, metade da resolução
-  e as repetições. O jogo está preso ao vsync de 60 Hz, com folga visível: não
-  existe orçamento de quadro para a técnica recuperar.
+  e as repetições. A cadência é compatível com o vsync de 60 Hz: esconder o
+  cenário não acelerou a apresentação. Isso **não mede a folga de trabalho por
+  quadro**, então não prova que não há orçamento recuperável.
 - Medida de render em rajada (20 desenhos por amostra, `gl.finish`, mediana de
   5 rodadas): **0,60 e 0,50 ms** na base, **0,28 ms** com todo o cenário
   estático escondido e **0,65 ms** em metade da resolução. Os dois valores de
@@ -74,7 +75,7 @@ formas procedurais projetadas e não substitui validar assets reais.
   está limitada por fragmento** e não serve para decidir a hipótese do
   impostor. A evidência de GPU que sustenta a técnica continua sendo o
   protótipo pareado, em que ela estava fragmento-limitada.
-- Limitações: o teste cobre um jogo, uma GPU de mesa e uma resolução; tiers de
-  hardware fraco, mobile e a passagem de LOD em movimento não foram medidos.
-  O resultado diz que a técnica é **desnecessária neste jogo**, não que ela
-  falhe.
+- Limitações: o teste cobre uma cena, uma resolução e uma GPU de mesa; tiers de
+  hardware fraco, mobile e a passagem de LOD em movimento não foram medidos. O
+  resultado é que **não houve ganho mensurável na cena, resolução e GPU
+  testadas**; ele não cobre o jogo inteiro e não mostra que a técnica falhe.
